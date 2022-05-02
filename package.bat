@@ -56,10 +56,10 @@ echo.
 echo Checking openssl binaries in '%OPENSSL_ROOT%' ...
 
 echo Looking for libeay32.dll ...
-if NOT exist "%OPENSSL_ROOT%\bin\libeay32.dll" goto :no_deps
+if NOT exist "%OPENSSL_ROOT%\bin\libcrypto-1_1.dll" goto :no_deps
 
 echo Looking for ssleay32.dll ...
-if NOT exist "%OPENSSL_ROOT%\bin\ssleay32.dll" goto :no_deps
+if NOT exist "%OPENSSL_ROOT%\bin\libssl-1_1.dll" goto :no_deps
 
 
 echo.
@@ -99,8 +99,8 @@ IF ERRORLEVEL 1 (
 			"%PROJECT_DIR%\encfs\Release\encfs.exe"^
 			"%PROJECT_DIR%\encfs\Release\encfsctl.exe"^
 			"%PROJECT_DIR%\encfs\Release\encfsw.exe"^
-			"%OPENSSL_ROOT%\bin\libeay32.dll"^
-			"%OPENSSL_ROOT%\bin\ssleay32.dll"
+			"%OPENSSL_ROOT%\bin\libcrypto-1_1.dll"^
+			"%OPENSSL_ROOT%\bin\libssl-1_1.dll"
 
 	REM verify necessary executables were successfully built  
 	if NOT exist "%DEP_DIR%\encfs-nodeps.zip" goto :pkg_failure

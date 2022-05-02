@@ -97,8 +97,8 @@ Section "encfs" SEC04
   File "Release\encfs.exe"
   File "Release\encfsctl.exe"
   File "Release\encfsw.exe"
-  File "$%OPENSSL_ROOT%\bin\libeay32.dll"
-  File "$%OPENSSL_ROOT%\bin\ssleay32.dll"
+  File "$%OPENSSL_ROOT%\bin\libcrypto-1_1.dll"
+  File "$%OPENSSL_ROOT%\bin\libssl-1_1.dll"
   
   # Write uninstaller registry keys
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}" "Publisher" "${PRODUCT_PUBLISHER}"

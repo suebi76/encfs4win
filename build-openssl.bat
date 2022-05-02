@@ -23,8 +23,8 @@ REM along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
 REM versioning variables 
-set VERSION=1_0_2u
-set VERSION_STR=1.0.2u
+set VERSION=1_1_1n
+set VERSION_STR=1_1_1n
 set SOURCE_URI=https://github.com/openssl/openssl.git
 
 
@@ -40,8 +40,8 @@ set INSTALL_DIR=install-dir
 
 REM don't bother if they already have an installation
 if defined OPENSSL_ROOT (
-  if exist "%OPENSSL_ROOT%\bin\libeay32.dll" (
-    if exist "%OPENSSL_ROOT%\bin\ssleay32.dll" (
+  if exist "%OPENSSL_ROOT%\bin\libcrypto-1_1.dll" (
+    if exist "%OPENSSL_ROOT%\bin\libssl-1_1.dll" (
       if exist "%OPENSSL_ROOT%\include" (goto :already_installed)
     )
   )
@@ -77,14 +77,13 @@ echo.
 echo ==================================================
 echo             BUILDING OPENSSL LIBRARIES             
 echo ==================================================
-perl Configure VC-WIN32 no-asm --prefix="%INSTALL_DIR%"
-cmd /c ms\do_ms
-nmake -f ms\ntdll.mak
-nmake -f ms\ntdll.mak install
+perl Configure VC-WIN32 no-asm --prefix="%CD%\%INSTALL_DIR%" --openssldir="%CD%\%INSTALL_DIR%\SSL"
+nmake
+nmake install
 
 REM verify necessary libraries were successfully installed  
-if NOT exist ".\%INSTALL_DIR%\bin\libeay32.dll" goto :build_failure
-if NOT exist ".\%INSTALL_DIR%\bin\ssleay32.dll" goto :build_failure
+if NOT exist ".\%INSTALL_DIR%\bin\libcrypto-1_1.dll" goto :build_failure
+if NOT exist ".\%INSTALL_DIR%\bin\libssl-1_1.dll" goto :build_failure
 if NOT exist ".\%INSTALL_DIR%\include" goto :build_failure
 
 REM set OPENSSL_ROOT environment variable 
