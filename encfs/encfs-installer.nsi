@@ -85,8 +85,8 @@ Section "VC++ Redist v140" SEC02
 SectionEnd
 
 Section "Dokany" SEC03
-  File "${DEP_DIR}\DokanSetup_redist-${DOKAN_VERSION}.exe"
-  ExecWait "$INSTDIR\DokanSetup_redist-${DOKAN_VERSION}.exe /install /passive /norestart"
+  File "${DEP_DIR}\DokanSetup-${DOKAN_VERSION}.exe"
+  ExecWait "$INSTDIR\DokanSetup-${DOKAN_VERSION}.exe /install /passive /norestart"
 SectionEnd
 
 Section "encfs" SEC04

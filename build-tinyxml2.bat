@@ -23,8 +23,8 @@ REM along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
 REM versioning variables 
-set VERSION=7.1.0
-set VERSION_STR=7.1.0
+set VERSION=9.0.0
+set VERSION_STR=9.0.0
 set SOURCE_URI=https://github.com/leethomason/tinyxml2.git
 
 
@@ -40,7 +40,7 @@ set INSTALL_DIR=%CD%\deps\%SRC_DIR_NAME%\
 
 REM don't bother if they already have an installation
 if defined INSTALL_DIR (
-  if exist "%INSTALL_DIR%\tinyxml2\Release-Lib\tinyxml2.lib" (
+  if exist "%INSTALL_DIR%\tinyxml2.cpp" (
     if exist "%INSTALL_DIR%\tinyxml2.h" (goto :already_installed)
   )
 )
@@ -70,22 +70,8 @@ git clean -ffdx
 git reset --hard %VERSION%
 git checkout %VERSION%
 
-echo.
-echo ~~~~~ Upgrading legacy solution ~~~~~
-echo.
-cmd /c devenv "tinyxml2/tinyxml2.sln" /upgrade
-
-
-REM build libraries 
-echo.
-echo ==================================================
-echo             BUILDING TINYXML2 LIBRARIES             
-echo ==================================================
-
-msbuild tinyxml2/tinyxml2.sln /p:WindowsTargetPlatformVersion=10.0.18362.0 /p:PlatformToolset=v140 /p:Configuration=Release-Lib /p:Platform=Win32 /t:Clean,Build
-
 REM verify necessary libraries were successfully built 
-if NOT exist "%INSTALL_DIR%\tinyxml2\Release-Lib\tinyxml2.lib" goto :build_failure
+if NOT exist "%INSTALL_DIR%\tinyxml2.cpp" goto :build_failure
 if NOT exist "%INSTALL_DIR%\tinyxml2.h" goto :build_failure
 
 

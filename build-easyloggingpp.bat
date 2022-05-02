@@ -23,8 +23,8 @@ REM along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
 REM versioning variables 
-set VERSION=v9.96.7
-set VERSION_STR=v9.96.7
+set VERSION=v9.97.0
+set VERSION_STR=v9.97.0
 set SOURCE_URI=https://github.com/easylogging/easyloggingpp.git
 
 

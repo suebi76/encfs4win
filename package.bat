@@ -23,8 +23,8 @@ REM along with this program.  If not, see <http://www.gnu.org/licenses/>.
 REM Up front environment variables 
 set PROJECT_DIR=%CD%
 set DEP_DIR="%PROJECT_DIR%\..\encfs-bin\"
-set PRODUCT_VERSION="1.11.0-beta.2"
-set DOKAN_VERSION="1.3.1.1000"
+set PRODUCT_VERSION="1.11.0-beta.3"
+set DOKAN_VERSION="2.0.4.1000"
 
 
 
@@ -68,8 +68,8 @@ echo Checking dependencies folder '%DEP_DIR%'
 echo Looking for encfs4win.ico ...
 if NOT exist "%DEP_DIR%\encfs4win.ico" goto :no_deps
 
-echo Looking for DokanSetup_redist-%DOKAN_VERSION%.exe
-if NOT exist "%DEP_DIR%\DokanSetup_redist-%DOKAN_VERSION%.exe" goto :no_deps
+echo Looking for DokanSetup-%DOKAN_VERSION%.exe
+if NOT exist "%DEP_DIR%\DokanSetup-%DOKAN_VERSION%.exe" goto :no_deps
 
 
 

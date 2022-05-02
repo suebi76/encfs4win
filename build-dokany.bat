@@ -33,8 +33,8 @@ if defined USE_LEGACY_DOKAN (
   set VERSION=v0.7.4
   set VERSION_STR=0.7.4
 ) else (
-  set VERSION=v1.3.1.1000
-  set VERSION_STR=v1.3.1.1000
+  set VERSION=v2.0.4.1000
+  set VERSION_STR=v2.0.4.1000
 )
 
 
@@ -49,8 +49,8 @@ set SRC_DIR_NAME=dokan
 
 REM don't bother if they already have an installation
 if defined DOKAN_ROOT (
-  if exist "%DOKAN_ROOT%\Win32\Release\dokan1.lib" (
-    if exist "%DOKAN_ROOT%\Win32\Release\dokanfuse1.lib" (goto :already_installed)
+  if exist "%DOKAN_ROOT%\Win32\Release\dokan2.lib" (
+    if exist "%DOKAN_ROOT%\Win32\Release\dokanfuse2.lib" (goto :already_installed)
   )
 )
 
@@ -105,10 +105,10 @@ if defined USE_LEGACY_DOKAN (
   copy ".\Win32\Release\dokan.lib" ".\Win32\Release\dokan1.lib"
   copy ".\Win32\Release\dokanfuse.lib" ".\Win32\Release\dokanfuse1.lib"
 ) else (
-  if NOT exist ".\Win32\Release\dokan1.lib" goto :build_failure
-  if NOT exist ".\Win32\Release\dokan1.dll" goto :build_failure
-  if NOT exist ".\Win32\Release\dokanfuse1.lib" goto :build_failure
-  if NOT exist ".\Win32\Release\dokanfuse1.dll" goto :build_failure
+  if NOT exist ".\Win32\Release\dokan2.lib" goto :build_failure
+  if NOT exist ".\Win32\Release\dokan2.dll" goto :build_failure
+  if NOT exist ".\Win32\Release\dokanfuse2.lib" goto :build_failure
+  if NOT exist ".\Win32\Release\dokanfuse2.dll" goto :build_failure
 )
 
 REM set DOKAN_ROOT environment variable 

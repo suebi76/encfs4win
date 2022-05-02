@@ -769,7 +769,7 @@ unix::closedir(unix::DIR* dir)
   return 0;
 }
 
-void utf8_to_wchar_buf(const char *src, wchar_t *res, int maxlen);
+int utf8_to_wchar_buf(const char *src, wchar_t *res, int maxlen);
 std::string wchar_to_utf8_cstr(const wchar_t *str);
 
 struct unix::dirent*

@@ -54,7 +54,7 @@ static bool CheckDokan()
 
   HMODULE dll = LoadLibraryA("dokan.dll");
   if (!dll) {
-    dll = LoadLibraryA("dokan1.dll");
+    dll = LoadLibraryA("dokan2.dll");
     if (!dll) return false;
   }
 

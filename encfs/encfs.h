@@ -30,6 +30,7 @@
 
 #include "fuse.h"
 #include "easylogging++.h"
+#include "tinyxml2.h"
 #include <sys/types.h>
 #include "unistd.h"
 #include "pthread.h"
