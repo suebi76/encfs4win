@@ -63,13 +63,13 @@ if "%ENCFS_MAJOR_VERSION%"=="2" (
 
 REM Make sure MSBUILD is available (and set up environmemt) 
 set DEPS_DIR=%CD%\deps
-set VCPath=%PROGRAMFILES(x86)%\MSBuild\14.0\Bin
+set VCPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin
 set PATH=%PATH%;%VCPath%
-set VCTargetsPath=%PROGRAMFILES(x86)%\MSBuild\Microsoft.Cpp\v4.0\V140
+set VCTargetsPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\
 if NOT exist "%VCPath%\msbuild.exe" goto :no_msbuild
-if NOT exist "%PROGRAMFILES(x86)%\Microsoft Visual Studio 14.0\VC\bin\vcvars32.bat" goto :no_msbuild
+if NOT exist "%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat" goto :no_msbuild
 if not defined DevEnvDir (
-    call "%PROGRAMFILES(x86)%\Microsoft Visual Studio 14.0\VC\bin\vcvars32.bat"
+    call "%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
 )
 
 
