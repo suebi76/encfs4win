@@ -32,7 +32,7 @@ Encfs4win is also now available through the [Chocolatey](https://github.com/choc
 Encfs4win has a few dependencies: 
 
 * [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) - For building the project (including Visual C++ and Windows SDK 10).
-* [Dokan library](https://github.com/dokan-dev/dokany) - Handles FUSE portion of software.  You can use either legacy (e.g., v0.7.4) or latest (v1.0). 
+* [Dokan library](https://github.com/dokan-dev/dokany) - Handles FUSE portion of software.
 * [TinyXML2 library](https://github.com/leethomason/tinyxml2) - Reads and writes configuration files for encfs.
 * [Easylogging++](https://github.com/easylogging/easyloggingpp) - Provides logging functionality. 
 * [OpenSSL library](https://github.com/openssl/openssl) - Always use the latest version.  Note that you must have Perl installed in order to build OpenSSL!
@@ -62,20 +62,13 @@ Encfs4win works on:
 
 ## Status
 
-I will try to keep this updated with the [EncFS project](https://github.com/vgough/encfs) as changes come in upstream.  
+We will keep encfs4win updated with the [EncFS project](https://github.com/vgough/encfs) as changes come in upstream.  
 
-EncFS4win has been successfully built against the original release of Dokan (v0.7.x) as well as the latest Dokan (v1.x.x).  
+EncFS4win has been successfully built against the original release of Dokan (v0.7.x) as well as the latest Dokan (v2).  
 
 ## Credits
 
 Special thanks to [vgough/encfs](https://github.com/vgough/encfs) and [freddy77/encfs4win](https://github.com/freddy77/encfs4win) for establishing the groundwork that made this project possible! 
-
-## Windows
-
-EncFS works on Cygwin, there are also some Windows ports.
-
-See [the wiki](https://github.com/vgough/encfs/wiki)
-for additional info.
 
 ## FAQ
 
