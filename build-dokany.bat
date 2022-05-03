@@ -66,6 +66,7 @@ if "%INTERACTIVE%"=="1" (
 REM move into deps folder 
 if NOT exist "deps" mkdir deps
 pushd deps
+set DEPS_DIR=%CD%
 
 
 REM Clone git repository and switch to VERSION release 

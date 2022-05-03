@@ -26,6 +26,7 @@ set ENCFS_MAJOR_VERSION=1
 REM Allow non-interactive building 
 set INTERACTIVE=1
 
+
 REM process command line parameters 
 :param_loop
 IF NOT "%1"=="" (
@@ -45,10 +46,18 @@ IF NOT "%1"=="" (
 REM Remember the PWD for encfs4win project
 set PROJECT_DIR=%CD%
 
+REM Path to Visual C environment (e.g., property files)
+if NOT defined VCTargetsPath set VCTargetsPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\
+
+REM Path to Visual C binaries (e.g., nmake.exe)
+if NOT defined VCDefaultPath set VCDefaultPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin
+
+REM Path to Visual C build environment setup (vcvars32.bat)
+if NOT defined VCVarsPath set VCVarsPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\
+
 
 REM Make sure perl is installed 
-perl < nul
-if NOT %ERRORLEVEL% == 0 goto :no_perl
+where /q perl || goto :no_perl
 
 
 REM MSYS is required to build libgcrypt, and we don't know where it is yet 
@@ -61,15 +70,16 @@ if "%ENCFS_MAJOR_VERSION%"=="2" (
 )
 
 
-REM Make sure MSBUILD is available (and set up environmemt) 
-set DEPS_DIR=%CD%\deps
-set VCPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin
-set PATH=%PATH%;%VCPath%
-set VCTargetsPath=%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\
-if NOT exist "%VCPath%\msbuild.exe" goto :no_msbuild
-if NOT exist "%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat" goto :no_msbuild
-if not defined DevEnvDir (
-    call "%PROGRAMFILES(x86)%\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
+REM Make sure MSBUILD is available and environment is configured
+where /q msbuild
+if NOT %ERRORLEVEL% == 0 (
+    echo Setting MSBuild path to default
+    if NOT exist "%VCDefaultPath%\msbuild.exe" goto :no_msbuild
+)
+if NOT %ERRORLEVEL% == 0 set PATH=%VCDefaultPath%;%PATH%
+if NOT exist "%VCVarsPath%\vcvars32.bat" goto :no_msbuild
+if NOT defined DevEnvDir (
+    call "%VCVarsPath%\vcvars32.bat"
 )
 
 
