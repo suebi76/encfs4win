@@ -143,7 +143,7 @@
 #define STDC_HEADERS 1
 
 /* Version number of package */
-#define VERSION "1.11.0-beta.4"
+#define VERSION "1.11.0-beta.5-suebi.1"
 
 /* xattr functions have additional options */
 /* #undef XATTR_ADD_OPT */

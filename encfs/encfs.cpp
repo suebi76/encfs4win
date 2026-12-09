@@ -297,25 +297,22 @@ int encfs_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
     VLOG(1) << "readdir on " << FSRoot->cipherPath(path);
 
     if (dt.valid()) {
-      int fileType = 0;
-      ino_t inode = 0;
-
-      std::string name = dt.nextPlaintextName(&fileType, &inode);
+      std::string name = dt.nextPlaintextName();
       while (!name.empty()) {
-        struct stat_st st;
-        st.st_ino = inode;
-        st.st_mode = fileType << 12;
+        // Dokan uses every supplied attribute, including size and timestamps.
+        // No attributes are available here. Passing nullptr makes the FUSE
+        // adapter call getattr for the complete, decrypted file attributes.
 
 // TODO: add offset support.
 #if defined(fuse_fill_dir_flags)
-        if (filler(buf, name.c_str(), &st, 0, 0)) break;
+        if (filler(buf, name.c_str(), nullptr, 0, 0)) break;
 #else
-        if (filler(buf, name.c_str(), &st, 0) != 0) {
+        if (filler(buf, name.c_str(), nullptr, 0) != 0) {
           break;
         }
 #endif
 
-        name = dt.nextPlaintextName(&fileType, &inode);
+        name = dt.nextPlaintextName();
       }
     } else {
       VLOG(1) << "readdir request invalid, path: '" << path << "'";

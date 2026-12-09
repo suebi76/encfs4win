@@ -96,7 +96,7 @@ Interface RawFileIO::getInterface() const { return RawFileIO_iface; }
 static int open_readonly_workaround(const char *path, int flags) {
   int fd = -1;
   struct stat_st stbuf;
-  memset(&stbuf, 0, sizeof(struct stat));
+  memset(&stbuf, 0, sizeof(stbuf));
   if (unix::lstat(path, &stbuf) != -1) {
     // make sure user has read/write permission..
     if (unix::chmod(path, stbuf.st_mode | 0600) != -1) {

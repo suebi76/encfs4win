@@ -5,8 +5,11 @@
 
 extern "C" int main_gui(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow);
 
+HINSTANCE hInst = nullptr;
+
 int CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
+  hInst = hInstance;
   return main_gui(hInstance, hPrevInstance, lpCmdLine, nCmdShow);
 }
 

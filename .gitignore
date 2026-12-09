@@ -232,3 +232,7 @@ _Pvt_Extensions
 
 /build
 /deps
+
+# Python integration test cache
+__pycache__/
+*.pyc

@@ -26,8 +26,8 @@
 #define IDC_ABOUTTEXT							1013
 
 
-extern HINSTANCE hFuseDllInstance;
-#define hInst hFuseDllInstance
+// Dialog resources belong to encfsw.exe, not to the Dokan FUSE DLL.
+extern HINSTANCE hInst;
 
 std::tstring GetExistingDirectory(HWND hwnd, LPCTSTR title = NULL, LPCTSTR caption = NULL);
 bool GetPassword(HWND hwnd, TCHAR *pass, size_t len);

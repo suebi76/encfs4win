@@ -9,11 +9,11 @@
 
 ; Additional defines that can be given via cmd line
 !ifndef PRODUCT_VERSION
-  !define PRODUCT_VERSION "1.11.0-beta.1"
+  !define PRODUCT_VERSION "1.11.0-beta.5-suebi.1"
 !endif
 
 !ifndef DOKAN_VERSION
-  !define DOKAN_VERSION "1.2.2.1000"
+  !define DOKAN_VERSION "2.0.4.1000"
 !endif
 
 !ifndef DEP_DIR
@@ -129,7 +129,7 @@ Section "encfs" SEC04
   # Cleanup
   Delete $INSTDIR\vc_redist-120_x86.exe
   Delete $INSTDIR\vc_redist-140_x86.exe
-  Delete $INSTDIR\DokanSetup_redist-${DOKAN_VERSION}.exe
+  Delete "$INSTDIR\DokanSetup-${DOKAN_VERSION}.exe"
 SectionEnd
 
 LangString DESC_SEC01 ${LANG_ENGLISH} "Microsoft Visual C++ Redistributable 2013"
