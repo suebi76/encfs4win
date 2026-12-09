@@ -1,33 +1,43 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Report a reproducible problem in the maintenance fork
 title: ''
 labels: ''
 assignees: ''
-
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+<!-- Report vulnerabilities privately using SECURITY.md. Do not attach real
+passwords, keys, encrypted containers, configuration files or personal paths. -->
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Description
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+Describe the problem, expected behavior and actual behavior.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## Reproduction
 
-**Desktop (please complete the following information):**
- - OS: [e.g. Windows 10]
- - Processor architecture: [e.g. x86]
- - Encfs4win version: [e.g. v1.10.1]
- - Dokan version: [e.g. v1.2.2.1000]
+Provide the smallest reproduction using a newly created test volume.
 
-**Additional context**
-Attach any relevant log files that can help to debug your issue (be sure to use the -v option for verbose logs).
+1.
+2.
+3.
+
+## Environment
+
+- Exact output of `encfs.exe --version`:
+- Fork commit or release download:
+- Dokan runtime version:
+- Windows version/build and host architecture:
+- GUI or command line; mount options:
+- Standard, paranoia or custom volume configuration:
+- Storage location: local disk, network share or cloud-synced folder:
+
+## Evidence
+
+Include sanitized errors or relevant log excerpts. For metadata issues, include
+the size/time shown by directory enumeration and by a direct attribute query.
+Remove identifying filenames and paths before posting screenshots or logs.
+
+## Additional context
+
+Does the same synthetic test behave differently with upstream beta.4?
+Did you verify that the shortcut points to the intended executable?

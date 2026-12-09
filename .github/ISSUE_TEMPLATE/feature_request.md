@@ -1,20 +1,28 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
+about: Propose a focused improvement to the maintenance fork
 title: ''
 labels: ''
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Problem or use case
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+Explain what you are trying to do and the current limitation.
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Proposed behavior
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+Describe the desired behavior and how a user would use it.
+
+## Alternatives
+
+Describe workarounds or other approaches you considered.
+
+## Compatibility and validation
+
+Would this affect existing volumes, configuration, file formats, dependencies or
+supported Windows builds? How could the change be tested with synthetic data?
+
+## Additional context
+
+Link relevant issues or technical references. Do not include private data.

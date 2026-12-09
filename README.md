@@ -1,88 +1,153 @@
-# encfs4win - Windows port of EncFS 
+# EncFS4win maintenance fork
 
-[![Build status](https://ci.appveyor.com/api/projects/status/5tpsgd73ndv89v3e/branch/master?svg=true)](https://ci.appveyor.com/project/jetwhiz/encfs4win/branch/master)
+An independent maintenance fork of [jetwhiz/encfs4win](https://github.com/jetwhiz/encfs4win),
+the Windows port of [EncFS](https://github.com/vgough/encfs).
 
-## About
+**Current fork release: `1.11.0-beta.5-suebi.1`**
 
-EncFS4win is a revival of the original encfs4win project, but has been brought up-to-date with recent changes done to the EncFS project.  The original encfs4win was based on EncFS v1.7.4, which was shown to have some [security issues](https://defuse.ca/audits/encfs.htm). [Updates to EncFS](https://github.com/vgough/encfs) have been done recently to fix many of these issues, and the goal of this project is to port these modernizations to Windows. 
+[Download the prerelease](https://github.com/suebi76/encfs4win/releases/tag/v1.11.0-beta.5-suebi.1)
+| [Changelog](CHANGELOG.md)
+| [Build and test instructions](FORK.md)
+| [Validation results](VALIDATION.md)
+| [Report a bug](https://github.com/suebi76/encfs4win/issues/new/choose)
 
-EncFS encrypts individual files, by translating all requests for the virtual EncFS filesystem into the equivalent encrypted operations on the raw filesystem.
+## What this project does
 
-A GUI for encfs4win is available through encfsw, providing a tray icon that makes mounting and unmounting encrypted partitions even easier! 
+EncFS exposes an encrypted directory as a virtual Windows drive. Applications
+access decrypted files through that drive while the underlying directory stores
+encrypted files. The `encfsw.exe` tray application manages mounts, and
+`encfs.exe` provides the command-line interface. The filesystem interface uses
+[Dokan](https://github.com/dokan-dev/dokany).
 
-EncFS provides an encrypted filesystem in user-space, using the [Dokan library](https://github.com/dokan-dev/dokany) for the filesystem interface. EncFS is open source software, licensed under the LGPL.
+This fork starts from upstream `v1.11.0-beta.4`. It focuses on repeatable
+Windows builds and fixes that can be demonstrated with mounted-volume tests.
+It is maintained independently of the original project.
 
-For more info, see:
+## Why this fork exists
 
- - The excellent [encfs manpage](encfs/encfs.pod)
- - The technical overview in [DESIGN.md](DESIGN.md)
+Upstream beta.4 can report implausibly large file sizes and incorrect timestamps
+in Windows directory listings. A file may open normally while Explorer refuses
+to copy it because the reported size is enormous. This is tracked in upstream
+[issue #155](https://github.com/jetwhiz/encfs4win/issues/155).
 
-**NOTE:** *Be sure to use a drive (like "X:") as plain_dir to avoid case sensitive problems which results in file/folder not found problems!*
+EncFS supplied a partially initialized attribute structure to the directory
+filler. Dokan used the unset size and timestamp fields. This fork passes no
+attributes at that point, allowing Dokan to request complete decrypted
+attributes through `getattr`.
 
-## Installing
+The release also fixes a stat-structure initialization size and the GUI's
+dependency on a private Dokan resource-instance variable. See the
+[changelog](CHANGELOG.md) for all changes.
 
-Installation is as simple as a few clicks!  Simply download the latest encfs4win installer from [encfs4win/releases](https://github.com/jetwhiz/encfs4win/releases) (e.g., encfs4win-installer.exe) and run it.  
+## Requirements
 
-The installer contains everything needed to run encfs on Windows, including the encfs executables, OpenSSL libraries, and all necessary MS Visual C++ libraries. It will also automatically install the Dokan library (if it is not already installed). 
+| Component | Requirement |
+| --- | --- |
+| Platform | Windows; tested environment and limits are recorded in [VALIDATION.md](VALIDATION.md) |
+| Application | Win32 Release executables; also tested on a Windows x64 host |
+| Filesystem runtime | Dokan **2.0.4.1000** installed separately |
+| Runtime dependencies | Keep the two supplied OpenSSL DLLs beside the executables; the Microsoft Visual C++ x86 runtime may also be required |
 
-Encfs4win is also now available through the [Chocolatey](https://github.com/chocolatey/choco) package manager.  For installation instructions via choco, please refer to https://chocolatey.org/packages/encfs4win.
+The current release is a **portable prerelease**. It does not contain a setup
+wizard, a kernel driver, or an automatic updater. The repository's historical
+installer scripts are not published as a tested installer for this fork.
 
-## Building
+## Download and run
 
-Encfs4win has a few dependencies: 
+1. Open the [release page](https://github.com/suebi76/encfs4win/releases/tag/v1.11.0-beta.5-suebi.1).
+2. Download `encfs4win-1.11.0-beta.5-suebi.1-win32-portable.zip` and `SHA256SUMS.txt`.
+3. Check the ZIP's SHA-256 hash against the checksum file:
 
-* [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) - For building the project (including Visual C++ and Windows SDK 10).
-* [Dokan library](https://github.com/dokan-dev/dokany) - Handles FUSE portion of software.  You can use either legacy (e.g., v0.7.4) or latest (v1.0). 
-* [TinyXML2 library](https://github.com/leethomason/tinyxml2) - Reads and writes configuration files for encfs.
-* [Easylogging++](https://github.com/easylogging/easyloggingpp) - Provides logging functionality. 
-* [OpenSSL library](https://github.com/openssl/openssl) - Always use the latest version.  Note that you must have Perl installed in order to build OpenSSL!
+   ```powershell
+   Get-FileHash .\encfs4win-1.11.0-beta.5-suebi.1-win32-portable.zip -Algorithm SHA256
+   ```
 
-### Automated version
+4. Extract the complete ZIP into a dedicated folder. Keep the executable files,
+   DLLs and icon together.
+5. Make sure Dokan 2.0.4.1000 is installed.
+6. Start `encfsw.exe` and use the tray application to mount your encrypted
+   directory on an unused drive letter, such as `F:`.
 
-Encfs4win now comes with a fully-automated build tool called "build.bat", located in the root directory. This tool will automatically download, build and install Dokan, TinyXML2, Easylogging++ and OpenSSL, before finally building encfs.  Look for "encfs.exe" and "encfsctl.exe" in the encfs\Release folder after building is finished. 
+To check the executable version:
 
-The automated tool will also check to see if any of these prerequisites are already installed (by looking for the DOKAN_ROOT and OPENSSL_ROOT environment variables).  If found, it will use the installed version and skip over that prerequisite.  
+```powershell
+.\encfs.exe --version
+```
 
-*Note that this tool also has the capability to build libgcrypt (and libgpg-error) if you provide the "--beta" argument (MSYS required).  Encfs is still in the process of providing support for the libgcrypt library, however.*
+For command-line mounting, an example using an existing encrypted directory is:
 
-### Manual version
+```powershell
+.\encfs.exe "C:\Encrypted" F:
+```
 
-You can also choose to handle some or all of the prerequisites yourself.  After the above dependencies have been installed and built, simply open the encfs4win solution (encfs/encfs.sln) and build the solution.  Note that you must have the environment variables DOKAN_ROOT and OPENSSL_ROOT pointing to your Dokan and OpenSSL installations, respectively (otherwise you will need to modify the solution to point to your installations).  
+Replace the example path and choose an unused drive letter. See the
+[EncFS manual](encfs/encfs.pod) for command-line options and configuration.
 
-This will result in encfs.exe and encfsctl.exe binaries being built and placed in the encfs\Release directory. 
+## Upgrading from upstream beta.4
 
-## Environment
+Back up the encrypted directory, including its EncFS configuration file, before
+changing software versions. Unmount volumes and exit the old tray application
+before starting the fork. Extract the fork into its own folder and update any
+Start menu or desktop shortcuts to point to that folder's `encfsw.exe`.
 
-Encfs4win works on: 
+This release introduces no encrypted-volume format conversion. A test volume
+created with beta.4 was successfully remounted with this fork. That test does
+not replace checking your own backup and configuration. Do not remove the
+shared Dokan runtime when replacing the EncFS application.
 
-* Windows 10
-* Windows 8 and 8.1
-* Windows Server 2012
-* Windows 7
+## Build from source
 
-## Status
+Install Git, Visual Studio 2019 or 2022 C++ Build Tools, a Windows SDK, native
+Windows Perl, and the Dokan 2.0.4 SDK/runtime. Then run:
 
-I will try to keep this updated with the [EncFS project](https://github.com/vgough/encfs) as changes come in upstream.  
+```powershell
+git clone --branch maintenance https://github.com/suebi76/encfs4win.git
+cd encfs4win
+.\build-windows.ps1 -Perl C:\Strawberry\perl\bin\perl.exe
+```
 
-EncFS4win has been successfully built against the original release of Dokan (v0.7.x) as well as the latest Dokan (v1.x.x).  
+The script checks native-command failures and pins dependency source revisions.
+It downloads sources into `deps/` and produces `build/portable/`. It does not
+install or replace a kernel driver. The supported build configuration is
+**Win32 Release**. Details and regression commands are in [FORK.md](FORK.md).
 
-## Credits
+## Testing and project status
 
-Special thanks to [vgough/encfs](https://github.com/vgough/encfs) and [freddy77/encfs4win](https://github.com/freddy77/encfs4win) for establishing the groundwork that made this project possible! 
+The mounted-volume regression covers directory sizes, timestamps, file types,
+Windows file copies in both directions, content hashes, nested directories,
+umlauts and spaces, overwrite, truncate, rename and deletion. It also supports
+creating a fresh test volume with an older executable before remounting it with
+the fork.
 
-## Windows
+The first release passed standard-mode, paranoia-mode and beta.4-upgrade tests.
+The original enumeration defect was reproduced separately. All tests use newly
+created test volumes. See [VALIDATION.md](VALIDATION.md) for the recorded results
+and coverage limits.
 
-EncFS works on Cygwin, there are also some Windows ports.
+This is a focused maintenance prerelease, not a full security audit. It retains
+the legacy OpenSSL 1.1.1 line. There is no claim of complete Unicode, symlink,
+x64-build, or legacy-installer support. Historical upstream documentation and
+build scripts remain in the repository; use [FORK.md](FORK.md) for this fork's
+current build procedure.
 
-See [the wiki](https://github.com/vgough/encfs/wiki)
-for additional info.
+## Contributing and support
 
-## FAQ
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Support and troubleshooting](SUPPORT.md)
+- [Security policy and private vulnerability reporting](SECURITY.md)
+- [Pull requests](https://github.com/suebi76/encfs4win/pulls)
 
-### What settings should I use for Dropbox?
+Bug reports and contributions are welcome. Maintenance is best effort; there
+is no guaranteed response time or release schedule.
 
-Use **standard mode**. There [have](https://github.com/vgough/encfs/issues/141)
-been [reports](https://github.com/vgough/encfs/issues/388)
-of a pathological interaction of paranoia mode with Dropbox' rename
-detection. The problem seems to be with `External IV chaining`, which is
-not active in standard mode.
+## License and credits
+
+The EncFS library is licensed under the LGPL and the main programs under the
+GPL. See [COPYING](COPYING), [COPYING.LGPL](COPYING.LGPL) and
+[COPYING.GPL](COPYING.GPL) for the applicable terms and third-party notices.
+This fork preserves the existing licensing and attribution.
+
+Thanks to the contributors to [vgough/encfs](https://github.com/vgough/encfs),
+[freddy77/encfs4win](https://github.com/freddy77/encfs4win),
+[jetwhiz/encfs4win](https://github.com/jetwhiz/encfs4win), Dokan and the included
+dependencies. See [AUTHORS](AUTHORS) for the inherited author list.
